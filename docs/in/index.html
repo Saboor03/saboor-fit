@@ -5,6 +5,6 @@
 <script>
 // Passes Google's answer to the phone app, and to no other app. Nothing is stored here.
 var q=location.search.slice(1),a=document.getElementById('a');
-if(/(^|&)(code|error)=/.test(q)){a.href='intent://signin?'+q+'#Intent;scheme=saboorfit;package=com.saboornaija.homeworkout;end';history.replaceState(null,'',location.pathname);location.href=a.href}
+if(/(^|&)(code|error)=/.test(q)){a.href='intent://signin?'+q+'#Intent;scheme=saboorfit;package=com.saboornaija.homeworkout;end';history.replaceState(null,'',location.pathname);addEventListener('load',function(){setTimeout(function(){location.href=a.href},150)})}
 else{a.style.display='none';document.getElementById('t').textContent='Saboor Fit';document.getElementById('d').textContent='Open the app on your phone to sign in.'}
 </script></body></html>
