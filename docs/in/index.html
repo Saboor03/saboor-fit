@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Saboor Fit</title>
+<style>body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;box-sizing:border-box;text-align:center;font-family:system-ui,sans-serif;background:#f3f5f7;color:#101418}svg{width:92px;height:92px;border-radius:23%}h1{font-size:28px;letter-spacing:-.03em;margin:10px 0 0}p{margin:0;font-size:17px;line-height:1.45;color:#56606b;max-width:320px}a{margin-top:14px;display:block;box-sizing:border-box;min-width:260px;padding:18px 26px;border-radius:20px;background:#1f4be0;color:#fff;font-size:18px;font-weight:700;text-decoration:none}@media(prefers-color-scheme:dark){body{background:#101418;color:#f1f4f7}p{color:#a6b0ba}}</style></head>
+<body><svg viewBox="-37.080 -24.330 144.160 144.160" aria-hidden="true"><path fill="#1f4be0" d="M-38-25H108V121H-38z"/><g fill="#fff"><circle cx="60.500" cy="15.500" r="11"/><g transform="skewX(-13)"><path d="M75.500 39.700H47.500A11 11 0 0 0 47.500 61.700H56.500A11 11 0 0 1 56.500 83.700H23" fill="none" stroke="#fff" stroke-width="14.600" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>
+<h1 id="t">Almost done</h1><p id="d">Tap the button to go back to the app.</p><a id="a" href="#">Open Saboor Fit</a>
+<script>
+// Passes Google's answer to the phone app, and to no other app. Nothing is stored here.
+var q=location.search.slice(1),a=document.getElementById('a');
+if(/(^|&)(code|error)=/.test(q)){a.href='intent://signin?'+q+'#Intent;scheme=saboorfit;package=com.saboornaija.homeworkout;end';history.replaceState(null,'',location.pathname);location.href=a.href}
+else{a.style.display='none';document.getElementById('t').textContent='Saboor Fit';document.getElementById('d').textContent='Open the app on your phone to sign in.'}
+</script></body></html>
