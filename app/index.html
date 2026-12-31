@@ -1300,7 +1300,7 @@ window.snLink=async()=>{const q=window.SN?.link?.();if(!q)return;let k=null;try{
 if(!/(^|&)code=/.test(q))return say2('Google sign in was stopped. Try again.');
 a_ab=1;const g=$('ago');if(!del){g.disabled=true;g.textContent='Please wait';g.classList.add('bz')}
 try{const j=await a_fa('signInWithIdp',{requestUri:GOU+'?'+q,sessionId:k.s,returnSecureToken:true,returnIdpCredential:false});if(!j.idToken)throw{code:'X'};if(del){if(!AC||AC.uid!=j.localId)throw{code:'OTHER'};a_ab=0;return await a_bye(j.idToken)}
-if(j.isNewUser&&j.firstName&&!wn)wn=String(j.firstName).slice(0,24);await a_got1(j,j.isNewUser?'up':'in',1)}catch(x){a_ab=0;if(!del)a_dgate();const m=$(del?'acr':'aer');m?m.textContent=a_em(x):sheet(`<h2>${a_em(x)}</h2>`)}};
+let gn=j.firstName||'';try{gn=gn||JSON.parse(j.rawUserInfo||'{}').given_name||''}catch{}gn=gn||String(j.displayName||j.fullName||'').split(' ')[0];if(gn&&!wn)wn=String(gn).slice(0,24);await a_got1(j,j.isNewUser?'up':'in',1)}catch(x){a_ab=0;if(!del)a_dgate();const m=$(del?'acr':'aer');m?m.textContent=a_em(x):sheet(`<h2>${a_em(x)}</h2>`)}};
 const a_bye=async t=>{clearTimeout(a_ct);if(a_cb)await a_cb;clearTimeout(a_ct);await a_gq(a_FD+AC.uid,'DELETE',null,{Authorization:'Bearer '+t});await a_fa('delete',{idToken:t});AC=null;a_ce='';a_saveA();opt.na=1;saveO();sync();sheet('<h2>Your account is deleted</h2><p>Your progress is still on this phone.</p>')};
 const a_gone2=()=>{$('acc').hidden=true;document.body.style.overflow='';if(!opt.seen&&!H().length&&!me().p)wel();else render()};
 async function a_got1(j,was,goo,e){if(AC&&AC.uid!=j.localId)throw{code:'OTHER'};
